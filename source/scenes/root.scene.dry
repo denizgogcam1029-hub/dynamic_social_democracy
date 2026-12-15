@@ -6,7 +6,7 @@ go-to: post_event if started = 1; start_menu if started = 0
 new-page: true
 go-to: start_menu_2
 
-= Sovyetler Birliği: Alternatif Tarih (1985-1995)
+= Sovyetler Birliği'ni Kurtarmak
 
 @start_menu_2
 
@@ -1611,10 +1611,52 @@ go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
 @soviet_start
 new-page: true
 on-arrival: {!
+Q.soviet_active = 1;
+Q.soviet_advisor_appointed = 0;
+Q.soviet_public = 65;
+Q.soviet_socialism = 81;
+Q.soviet_union = 86;
+Q.soviet_treasury = 125;
+Q.soviet_budget = -12;
+Q.soviet_growth = 2.1;
+Q.soviet_industry = 3.2;
+Q.soviet_goods = 72;
+Q.soviet_planning = 64;
+Q.soviet_army = 85;
+Q.soviet_kgb = 80;
+Q.soviet_readiness = 88;
+Q.soviet_personnel = 5300000;
+Q.soviet_defbudget = 75;
+Q.soviet_modern = 62;
+Q.soviet_warsaw = 85;
+Q.soviet_authority = 85;
+Q.soviet_politburo = 70;
+Q.soviet_andropov = 65;
+Q.soviet_brezhnev = 60;
+Q.soviet_orthodox = 55;
+Q.soviet_reform = 50;
+Q.soviet_populist = 35;
+Q.soviet_head = "Vasili Kuznetsov (vekil)";
+Q.soviet_advisor = "Atanmadı";
+Q.soviet_rep0 = 88;
+Q.soviet_rep1 = 84;
+Q.soviet_rep2 = 94;
+Q.soviet_rep3 = 85;
+Q.soviet_rep4 = 90;
+Q.soviet_rep5 = 72;
+Q.soviet_rep6 = 78;
+Q.soviet_rep7 = 64;
+Q.soviet_rep8 = 79;
+Q.soviet_rep9 = 67;
+Q.soviet_rep10 = 89;
+Q.soviet_rep11 = 87;
+Q.soviet_rep12 = 76;
+Q.soviet_rep13 = 90;
+Q.soviet_rep14 = 63;
 Q.soviet_year = 1985;
 Q.soviet_month = 3;
 Q.soviet_day = 10;
-Q.soviet_leader = "";
+Q.soviet_leader = "Makam boş";
 Q.soviet_faction = "";
 !}
 
@@ -1664,7 +1706,7 @@ on-arrival: soviet_day = 11
 
 **11 Mart 1985 — Moskova**
 
-Parti içindeki dört eğilim yeni liderlik için mücadele ediyor. SBKP olarak hangi kanadı destekleyeceksiniz?
+Parti içindeki dört eğilim yeni liderlik için mücadele ediyor. Merkez Komitesi, genel sekreterlik için adayları değerlendirmeye alıyor.
 
 - @soviet_romanov: Grigori Romanov — Andropovcular
 - @soviet_grishin: Viktor Grişin — Brejnevçiler
@@ -1710,7 +1752,206 @@ Merkez Komitesi kararını verdi. [+ soviet_leader +], Sovyetler Birliği Komün
 
 Parti liderliğinde [+ soviet_faction +] ağırlık kazandı.
 
-Bu, Sovyet senaryosunun ilk oynanabilir prototipinin sonudur.
+- @soviet_hub: Merkez yönetimine geç.
 
-- @soviet_start: Senaryoyu yeniden dene.
-- @start_menu: Ana menüye dön.
+
+@soviet_hub
+new-page: true
+
+= Merkez yönetimi
+
+**11 Mart 1985 — Moskova**
+
+Yeni genel sekreterin seçilmesinin ardından parti yönetiminin çalışma düzeni ve danışman kadrosu ele alınmaktadır.
+
+- @soviet_advisors: Danışman ataması
+- @soviet_exit: Ana menü
+
+@soviet_exit
+on-arrival: soviet_active = 0
+go-to: start_menu
+
+@soviet_advisors
+new-page: true
+
+= Danışman ataması
+
+Mevcut danışman: [+ soviet_advisor +]
+
+- @soviet_ad_andropov0: Viktor Çebrikov
+- @soviet_ad_andropov1: Nikolay Rıjkov
+- @soviet_ad_andropov2: Haydar Aliyev
+- @soviet_ad_andropov3: Sergey Ahromeyev
+- @soviet_ad_brezhnev0: Andrey Gromıko
+- @soviet_ad_brezhnev1: Nikolay Tihonov
+- @soviet_ad_brezhnev2: Vladimir Şçerbitski
+- @soviet_ad_brezhnev3: Dinmuhammed Kunayev
+- @soviet_ad_orthodox0: Mihail Solomentsev
+- @soviet_ad_orthodox1: Anatoli Lukyanov
+- @soviet_ad_orthodox2: Valentin Pavlov
+- @soviet_ad_orthodox3: Dmitri Yazov
+- @soviet_ad_reform0: Aleksandr Yakovlev
+- @soviet_ad_reform1: Eduard Şevardnadze
+- @soviet_ad_reform2: Abel Aganbegyan
+- @soviet_ad_reform3: Tatyana Zaslavskaya
+- @soviet_hub: Geri dön
+
+@soviet_ad_andropov0
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Viktor Çebrikov";
+Q.soviet_andropov = Math.min(100, Q.soviet_andropov + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_andropov1
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Nikolay Rıjkov";
+Q.soviet_andropov = Math.min(100, Q.soviet_andropov + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_andropov2
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Haydar Aliyev";
+Q.soviet_andropov = Math.min(100, Q.soviet_andropov + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_andropov3
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Sergey Ahromeyev";
+Q.soviet_andropov = Math.min(100, Q.soviet_andropov + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_brezhnev0
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Andrey Gromıko";
+Q.soviet_brezhnev = Math.min(100, Q.soviet_brezhnev + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_brezhnev1
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Nikolay Tihonov";
+Q.soviet_brezhnev = Math.min(100, Q.soviet_brezhnev + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_brezhnev2
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Vladimir Şçerbitski";
+Q.soviet_brezhnev = Math.min(100, Q.soviet_brezhnev + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_brezhnev3
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Dinmuhammed Kunayev";
+Q.soviet_brezhnev = Math.min(100, Q.soviet_brezhnev + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_orthodox0
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Mihail Solomentsev";
+Q.soviet_orthodox = Math.min(100, Q.soviet_orthodox + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_orthodox1
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Anatoli Lukyanov";
+Q.soviet_orthodox = Math.min(100, Q.soviet_orthodox + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_orthodox2
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Valentin Pavlov";
+Q.soviet_orthodox = Math.min(100, Q.soviet_orthodox + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_orthodox3
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Dmitri Yazov";
+Q.soviet_orthodox = Math.min(100, Q.soviet_orthodox + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_reform0
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Aleksandr Yakovlev";
+Q.soviet_reform = Math.min(100, Q.soviet_reform + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_reform1
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Eduard Şevardnadze";
+Q.soviet_reform = Math.min(100, Q.soviet_reform + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_reform2
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Abel Aganbegyan";
+Q.soviet_reform = Math.min(100, Q.soviet_reform + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
+
+@soviet_ad_reform3
+on-arrival: {!
+if (!Q.soviet_advisor_appointed) {
+Q.soviet_advisor = "Tatyana Zaslavskaya";
+Q.soviet_reform = Math.min(100, Q.soviet_reform + 3);
+Q.soviet_advisor_appointed = 1;
+}
+!}
+go-to: soviet_hub
