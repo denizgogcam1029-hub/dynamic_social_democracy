@@ -6,11 +6,12 @@ go-to: post_event if started = 1; start_menu if started = 0
 new-page: true
 go-to: start_menu_2
 
-= Sovyetler Birliği'ni Kurtarmak
+= Sovyetler Birliği: Alternatif Tarih (1985-1995)
 
 @start_menu_2
 
-- @start_1: Start game
+- @soviet_start: Yeni oyun
+- @start_1: Orijinal senaryo (test amaçlı)
 - @modinfo: Mod Info - Last Updated 2026/08/04
 - @credits: Credits
 - @game_over.achievements
@@ -1605,3 +1606,111 @@ go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
 
 
 = 1928
+
+
+@soviet_start
+new-page: true
+on-arrival: {!
+Q.soviet_year = 1985;
+Q.soviet_month = 3;
+Q.soviet_day = 10;
+Q.soviet_leader = "";
+Q.soviet_faction = "";
+!}
+
+= Bir Devrin Sonu
+
+**10 Mart 1985 — Moskova, SSCB**
+
+Sovyetler Birliği Komünist Partisi Genel Sekreteri Konstantin Ustinoviç Çernenko, uzun süredir mücadele ettiği sağlık sorunlarının ardından 73 yaşında hayatını kaybetti. Leonid Brejnev ve Yuri Andropov'un ölümlerinin ardından Sovyetler Birliği, üç yıldan kısa bir süre içerisinde üçüncü kez liderini kaybediyor.
+
+1917 Ekim Devrimi'nin üzerinden yaklaşık 68 yıl geçti. Bir zamanlar savaşın ve yoksulluğun harap ettiği topraklarda kurulan Sovyet devleti, bugün dünyanın iki süper gücünden biri. Baltık kıyılarından Pasifik Okyanusu'na uzanan on beş sosyalist cumhuriyet, yaklaşık 280 milyon insana ev sahipliği yapıyor. Sovyetler Birliği devasa bir sanayi altyapısına, güçlü bir orduya, gelişmiş bir bilimsel araştırma sistemine ve insanlığı uzaya taşıyan teknolojik birikime sahip.
+
+Ancak bu görkemli tablonun ardında giderek derinleşen sorunlar bulunuyor.
+
+**Ekonomik durgunluk**
+
+Brejnev döneminde yavaşlamaya başlayan ekonomik büyüme, merkezi planlama sisteminin yapısal sorunlarını giderek daha görünür hâle getirdi. Üretim hedeflerinin niceliğe odaklanması, işletmelerin verimliliğini ve ürün kalitesini olumsuz etkiliyor. Tüketim mallarındaki yetersizlikler, uzun kuyruklar ve kayıt dışı ekonomi halkın günlük yaşamının bir parçası hâline gelmiş durumda.
+
+Sovyet sistemi vatandaşlarına istihdam güvencesi, ücretsiz eğitim ve sağlık hizmetleri ile düşük maliyetli konut imkânları sunuyor. Ancak bu kazanımların sürdürülebilmesi için ekonominin teknolojik ve örgütsel açıdan yenilenmesi gerekiyor.
+
+**Parti ve devlet**
+
+Yaklaşık yirmi milyon üyeye sahip Sovyetler Birliği Komünist Partisi, ülkenin siyasi yaşamının merkezinde bulunuyor. Ancak parti bürokrasisindeki yozlaşma, ayrıcalıklar, yaşlanan yönetici kadrolar ve değişime karşı direnç giderek daha ciddi sorunlar yaratıyor.
+
+Yuri Andropov'un başlattığı disiplin ve yolsuzlukla mücadele girişimleri, kısa süren iktidarı nedeniyle tamamlanamadı. Parti içerisinde Sovyet sosyalizminin geleceğine ilişkin farklı görüşler güç kazanıyor. Bazıları mevcut sistemin disiplin ve teknolojik modernizasyon yoluyla yeniden canlandırılabileceğini düşünürken, diğerleri kapsamlı ekonomik ve siyasi reformların kaçınılmaz olduğuna inanıyor.
+
+**Uluslararası durum**
+
+Amerika Birleşik Devletleri Başkanı Ronald Reagan'ın yönetiminde Soğuk Savaş yeniden sertleşti. Silahlanma yarışı Sovyet ekonomisi üzerinde ağır bir yük oluştururken, Stratejik Savunma Girişimi iki süper güç arasındaki teknolojik rekabeti yeni bir boyuta taşıyor.
+
+Afganistan'daki savaş beş yılı aşkın süredir devam ediyor. Doğu Avrupa'daki sosyalist müttefiklerin ekonomik sorunları ve siyasi istikrarsızlıkları ise Moskova'nın dikkatini gerektiriyor.
+
+**Birliğin geleceği**
+
+Sovyetler Birliği dışarıdan güçlü ve bütünleşmiş bir devlet görünümünde. Bununla birlikte cumhuriyetler arasındaki ekonomik eşitsizlikler, yerel milliyetçilik, etnik anlaşmazlıklar ve merkezî yönetimle bölgesel kadrolar arasındaki gerilimler varlığını sürdürüyor.
+
+Bu sorunların hiçbiri tek başına Sovyet devletinin sonunu getirecek güçte görünmüyor. Ancak yanlış kararlar, ekonomik başarısızlıklar ve parti içerisindeki bölünmeler, bugün yönetilebilir görünen sorunları yarının büyük krizlerine dönüştürebilir.
+
+Yarın, 11 Mart 1985'te, Merkez Komitesi yeni genel sekreteri belirlemek üzere toplanacak.
+
+- @soviet_plenum: Merkez Komitesi toplantısına geç.
+
+@soviet_plenum
+new-page: true
+on-arrival: soviet_day = 11
+
+= Merkez Komitesi toplantısı
+
+**11 Mart 1985 — Moskova**
+
+Parti içindeki dört eğilim yeni liderlik için mücadele ediyor. SBKP olarak hangi kanadı destekleyeceksiniz?
+
+- @soviet_romanov: Grigori Romanov — Andropovcular
+- @soviet_grishin: Viktor Grişin — Brejnevçiler
+- @soviet_ligachev: Yegor Ligaçev — Ortodoks komünistler
+- @soviet_gorbachev: Mihail Gorbaçov — Reformcular
+
+@soviet_romanov
+on-arrival: {!
+Q.soviet_leader = "Grigori Romanov";
+Q.soviet_faction = "Andropovcular";
+!}
+go-to: soviet_result
+
+@soviet_grishin
+on-arrival: {!
+Q.soviet_leader = "Viktor Grişin";
+Q.soviet_faction = "Brejnevçiler";
+!}
+go-to: soviet_result
+
+@soviet_ligachev
+on-arrival: {!
+Q.soviet_leader = "Yegor Ligaçev";
+Q.soviet_faction = "Ortodoks komünistler";
+!}
+go-to: soviet_result
+
+@soviet_gorbachev
+on-arrival: {!
+Q.soviet_leader = "Mihail Gorbaçov";
+Q.soviet_faction = "Reformcular";
+!}
+go-to: soviet_result
+
+@soviet_result
+new-page: true
+
+= Yeni genel sekreter
+
+**11 Mart 1985 — Moskova**
+
+Merkez Komitesi kararını verdi. [+ soviet_leader +], Sovyetler Birliği Komünist Partisinin yeni genel sekreteri seçildi.
+
+Parti liderliğinde [+ soviet_faction +] ağırlık kazandı.
+
+Bu, Sovyet senaryosunun ilk oynanabilir prototipinin sonudur.
+
+- @soviet_start: Senaryoyu yeniden dene.
+- @start_menu: Ana menüye dön.
